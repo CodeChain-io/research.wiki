@@ -170,34 +170,34 @@ Agents are rewarded at the end of each term. A term is a set of consecutive bloc
 
 In the agent’s point of view, it has to send all its reveal transactions to maximize the reward and not lose any deposits. In (a), the term reward weight increases only when the agent reveals the transaction. Agents can decrease the denominator by unrevealing some transactions, but the penalty is always bigger because it decreases the term reward weight and they receive a penalty.
 
-![image|690x60](upload://zu4mhYOCUzWiA0kWnpzgZMeHRAR.png)
+![image|690x60](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(4).png)
 _(a)_
 
 In (b), for each agent, keep in mind that there is at most one reveal transaction per block.
 
-![image|690x60](upload://5BKXAPaQsNK4kMbMGkXROigfVm4.png) 
+![image|690x60](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(5).png) 
 _(b)_
 
 By (c), the agent should be selected by as many users as possible. By (d), the agent should be highly trusted by users so that users don’t need to select others. Users will select more agents and set a high threshold if the agents aren’t credible enough, which means that each agent receives less reward for the same service.
 
-![image|690x44](upload://zZyfhmheGdbHxJVb0nQh5BWz4n7.png) 
+![image|690x44](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(6).png) 
 _\(c\)_
 
-![image|690x53](upload://jGjL14fN621exSiKccgeJnuMeWY.png) 
+![image|690x53](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(7).png) 
 _(d)_
 
 The agent’s deposit is confiscated if they don’t send a reveal transaction in time. Since transactions can be excluded from the block for reasons such as network congestion or unprovoked rejection by validators, a minor mistake doesn’t impose a huge penalty. The penalty grows exponentially only when they don’t send reveal transactions consecutively. In (f), the exponential factor e starts from 1 and multiplied by 2 every consecutive unrevealed block. Table A shows an example of the exponential factor e.
 
-![image|690x59](upload://lM6kEaad9HBa43yzdtuQ8DfecxU.png)
+![image|690x59](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(8).png)
 _(e)_
 
-![image|690x36](upload://lpmEB5AvPkojPyAzXyr9mmU6968.png) 
+![image|690x36](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(9).png) 
 _(f)_
 
-![image|690x57](upload://4IFCn05wax0xO5Qp7VaBLk9Nz0z.png) 
+![image|690x57](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(10).png) 
 _(g)_
 
-![image|690x63](upload://fCIYhXA2LWsMO8asLihDtefW7kF.png) 
+![image|690x63](https://github.com/CodeChain-io/research/raw/master/archive-imgs/dex/image%20(11).png) 
 _(h)_
 
 #### 3.3.4.2. Table A
@@ -342,3 +342,33 @@ https://eprint.iacr.org/2018/601.pdf
 
 [12] CodeChain Specification - Transaction
 https://github.com/CodeChain-io/codechain/blob/master/spec/Transaction.md
+
+## Comments
+**jmyang**
+This protocol relies on the BIP32 key derivation, but I found out that we can't use it because of the following reasons.
+
+1. If we use normal(non-hardened) derivation, root private key can be extracted from the child private key.
+2. If we use hardened derivation, child public key can't be derived from the root public key.
+
+We need to find a new way of solving this situation.
+
+**jmyang**
+We had a seminar about this proposal yesterday.
+Here's the link for the slides:
+https://docs.google.com/presentation/d/1oIRKYmwrYI9l2gMQ_SV7LBUDN8D0taRmBwD9-gcwldc
+
+**spkim**
+What happens if malicious reveal agents reveal wrong secrets? To recover a secret key for decrypting a transaction, users need partial secrets split by secret sharing. Suppose a secret sharing scheme set 20-of-30 threshold and 24 pieces are collected, but 4 of them are corrupted by malicious reveal agents. Should a user try all <sub>24</sub>C<sub>20</sub> possibilities to recover the secret key?
+
+**jmyang**
+Since the root public keys of the agents are recorded in the blockchain state, anyone can verify if the secret is correct by comparing it with the derived public key.
+If the secret key was malicious, it’s public key will be different from the child public key derived from the root public key.
+
+We can filter out those invalid secret keys and recover the original secret key of the commitment only with the valid secrets.
+
+**spkim**
+Then, is there an incentive system to punish such malicious users? It seems there is no distinction between malicious secret giver and non-giver until now.
+
+**jmyang**
+There’s no penalty for that yet, and I think it’d be better to have one.
+Maybe slashing all the deposits of the malicious agent would be enough. It’s the similar rule with the double-voting validators.
