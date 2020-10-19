@@ -16,7 +16,7 @@ To mitigate the possible denial-service-attacks on Tendermint, we need to introd
 
 In cryptography, a verifiable random function is a pseudo-random function that provides publicly verifiable proofs of its outputs’ correctness[2]. The operating principle of VRFs is as follows:
 
-![|637x274](upload://b8vq0Xp1el8fJRrtMO6Rimqg0Cy.png)
+![|637x274](https://github.com/CodeChain-io/research/raw/master/archive-imgs/-dSZY-kv2hWZSLm6DbfVhzxsYLgP70ighQl-bJDKQqX6h8Qa9Id43K8yB4mAmRWRhKJiuVuWT1hTOZBeTuAhLWsGZY5pNGQjAAz3g5pqx37B3nsUeaOTjUUvo-R24mQ5aVhjOTJX.png)
 
 Figure1. VRF
 
@@ -26,7 +26,7 @@ VRFs guarantee collision resistance and pseudorandomness. Moreover, they give a 
 
 Algorand’s cryptographic sortition aims to constitute a committee randomly, but the result of an election can be discovered privately[1]. Algorand implements cryptographic sortition as shown in the following figure:
 
-![|468x209](upload://25TnpdqWprAzgmgdLOYLqVkuBoF.png)
+![|468x209](https://github.com/CodeChain-io/research/raw/master/archive-imgs/i1rQR76aW5lfLCcTQRgR7WSkE5b4SVErx3VRY3U5Vta12gaNCl1wuno8Qr569Z-cZmm8VJHpoPtxACdKyhrDH3fNPNSxp4EmGJfiMfops6kKJUSqYtYbbhagtQQHhq9offivG5G5.png)
 
 Sortition requires a role parameter that allows distinction amongst different roles. In Algorand’s consensus, there exists the block proposer and the fork proposer. 𝜏 specifies the expected number of users selected for a certain rule. A calculated value j determines the number of elections of a user. Additionally, w refers to the weight of a user and W refers to the total weight of all users.
 
@@ -108,20 +108,4 @@ References
 
 Appendix
 
-[A] Poisson distribution approximation. The probability of U coin hits out of total K coins, where the expected number of hits is set to 𝜏, is
-
-![|177x53](upload://6TrjZAy5ukjUyVIrFEDuOCu3f4n.gif "This is the rendered form of the equation. You can not edit this directly. Right click will give you the option to save the image, and in most browsers you can drag the image onto your desktop or another program.")and it’s equal to ![|279x51](upload://mpMJ21Ck2enFOhMEnPNBBOAeODR.gif "This is the rendered form of the equation. You can not edit this directly. Right click will give you the option to save the image, and in most browsers you can drag the image onto your desktop or another program.")
-
-![|336x48](upload://7sJ8S3musZT1unicqd6ErBH5STl.gif "This is the rendered form of the equation. You can not edit this directly. Right click will give you the option to save the image, and in most browsers you can drag the image onto your desktop or another program.")
-
-For relatively very large U , and fixed K
-
-![|207x46](upload://1WHZ8k3oCCu5oAxLZRySWw3K7bB.gif "This is the rendered form of the equation. You can not edit this directly. Right click will give you the option to save the image, and in most browsers you can drag the image onto your desktop or another program.")
-
-And
-
-![|351x57](upload://6abu4lglgYuGgXbKwj8jYS0sPGC.gif "This is the rendered form of the equation. You can not edit this directly. Right click will give you the option to save the image, and in most browsers you can drag the image onto your desktop or another program.")
-
-So the probability of sampling exactly K sub-users is :
-
-![|58x48](upload://nXhampmo2HE5x4NpIP2TFM0T7OF.gif "This is the rendered form of the equation. You can not edit this directly. Right click will give you the option to save the image, and in most browsers you can drag the image onto your desktop or another program.") which is poisson distribution.
+[A] Poisson distribution approximation.
