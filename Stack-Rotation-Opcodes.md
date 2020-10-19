@@ -36,3 +36,18 @@ _NOTE: the stack is written in the order of bottom to top. I.e. the rightmost it
 * `PUSH 1 PUSH 2 PUSH 3 PUSH 4 ROLL 3` → stack: `[0x02, 0x03, 0x04, 0x01]`
 * `PUSH 1 PUSH 2 PUSH 3 PUSH 4 ROLLN 3 1` → stack: `[0x02, 0x03, 0x04, 0x01]`
 * `PUSH 1 PUSH 2 PUSH 3 PUSH 4 ROLLN 3 2` → stack: `[0x03, 0x04, 0x01, 0x02]`
+
+## Comments
+**seulgi.kim**
+I’m not familiar with the notation.
+Isn’t the last item usually the top when we describe the stack?
+
+**jmyang**
+Oh, is it? I didn’t know that.
+Could you give me some reference about it?
+
+**seulgi.kim**
+Well, I cannot found the reference, but it’s too natural in LTR context.
+
+**jmyang**
+It seems [Bitcoin wiki](https://en.bitcoin.it/wiki/Script) writes stack from bottom to top. I'll follow their notation.
