@@ -38,3 +38,11 @@ One of the most common instructions in existing script systems are integer handl
 * `PUSH 2 PUSH 1 GT` → stack: `[0x00]`
 * `PUSH 2 PUSH 1 LT` → stack: `[0x01]`
 * `PUSH 2 PUSH 1 ADD` → stack: `[0x03]`
+
+## Comments
+
+**seulgi.kim**
+I think you should specify that integers are unsigned or handle the case of the underflow.
+
+**jmyang**
+[CodeChain Virtual Machine spec](https://github.com/CodeChain-io/codechain/blob/master/spec/CodeChain-Virtual-Machine.md#integer) specifies that stack items are decoded as unsigned 64bit integer. We don't have underflow since there are no subtraction opcode here.
