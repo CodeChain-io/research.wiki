@@ -77,11 +77,11 @@ Complex expressions:
 * `thresh(n, A, B, C, …)` : true if exactly `n`(>0) expressions in `A`, `B`, `C`, … are true
 
 ## 3.2. Locking an asset with Vault
-![image|690x126,75%](upload://SdOEFOl8ndFlAcQAG7wIsAfIVQ.png)
+![image|690x126,75%](https://raw.githubusercontent.com/CodeChain-io/research/master/archive-imgs/vault/image%20(12).png)
 A Vault script is compiled into two values: the lock script and the parameters. When creating an asset in CodeChain, the creator should attach the parameters and the hash of the compiled lock script to the transaction.
 
 ## 3.3. Unlocking an asset with Vault
-![image|690x174,75%](upload://4yrZrs8WxAS1YFo6yiTe3Hi8wrH.png)
+![image|690x174,75%](https://raw.githubusercontent.com/CodeChain-io/research/master/archive-imgs/vault/image%20(13).png)
 When unlocking an asset locked with a Vault script, the required unlock script can be generated from the compiler. The compiler receives a Vault script, list of signatures and preimages, expected execution time, and a flag for whether to burn or unlock this asset. The unlock script will be generated only if the conditions specified by the Vault script can be satisfied with the given values and the given time. If there are multiple combinations of values that can satisfy the lock condition, the generated unlock script could be different depending on the implementation. With the generated unlock script, the asset owner can unlock and spend the asset by attaching it to a transaction.
 
 # 3.4. Example Usage
@@ -597,3 +597,9 @@ The current implementation of the timelock uses the "timelock" field on the Asse
 ## 7.3. Arithmetic and Integer comparison opcodes
 
 The `ADD` opcode is used for accumulating the number of satisfied expressions in `thresh` expressions. Also, `GT` and `LT` opcodes are used for checking the timelock. Since we do not have such opcodes in our current CCVM spec, we need to add these instructions.
+
+## Comments
+**jmyang**
+I had a presentation about this proposal at CodeChain Techtalk on 10/16.
+Here's the link for the slides.
+https://drive.google.com/open?id=1y7D8W3irJPR0bp9hWJldz2HhEb8o5j1LfkpI3Egz_cU
