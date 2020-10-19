@@ -165,6 +165,8 @@ Thank you for your prompt response! For the first one, I assumed that X and V ar
 
 For the second point, here is the proof for my claim:
 
+![qweqwe](https://github.com/CodeChain-io/research/raw/master/archive-imgs/image%20(3).png)
+
 **spkim**
 Thank you! The proof seems clear in mathematical sense. It also does make sense in actual calculation with an additional assumption that the one unit increment of "quantized x" is small enough to approximate summation to integration.
 If we introduce this probability model, we don't have to introduce the concept of *priority*. In the previous model, the sortition algorithm gives stake-proportional chances to try random functions to get higher priority. Unlike the previous one, we can natively support stake proportional election with this kind of *proposer power*. It is really worth considering changing the model. X_i can be easily calculated from ***VRF function output*** divided by ***2^(VRF_hash_len)***.
